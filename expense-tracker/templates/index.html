@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Expenses</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <header>
+    <h1>My expenses</h1>
+    <p class="total">₹{{ "{:,}".format(total) }}</p>
+  </header>
+
+  {% for message in get_flashed_messages() %}<p class="message">{{ message }}</p>{% endfor %}
+
+  <form class="search" action="/" method="get">
+    <input name="search" value="{{ search }}" placeholder="Search expenses" aria-label="Search expenses">
+    <button>Search</button>
+  </form>
+
+  <ul>
+    {% for e in expenses %}
+    <li class="{{ 'private' if e.private }}">
+      <div><b>{{ e.title }}</b><span>{{ e.note|safe }}</span></div>
+      <strong>₹{{ "{:,}".format(e.amount) }}</strong>
+    </li>
+    {% else %}
+    <li>No expenses found.</li>
+    {% endfor %}
+  </ul>
+  <p class="hidden">{{ hidden }} private expense{{ '' if hidden == 1 else 's' }} hidden</p>
+
+  <form class="add" action="/add" method="post">
+    <input name="title" placeholder="What did you buy?" aria-label="Name">
+    <input name="amount" placeholder="Amount" inputmode="numeric" aria-label="Amount">
+    <input name="note" placeholder="Note" aria-label="Note">
+    <label><input type="checkbox" name="private"> Private</label>
+    <button>Add</button>
+  </form>
+</main>
+</body>
+</html>
